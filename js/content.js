@@ -128,8 +128,8 @@ export const T = {
 export const CHIPS = {
 
   main: [
-    ["📋 Las propuestas", "propuestas"],
     ["👤 Conocer a Daniel", "daniel"],
+    ["📋 Las propuestas", "propuestas"],
     ["📈 Su trayectoria", "trayectoria"],
     ["🎓 Su formación", "formacion"],
     ["🔴 El equipo y la lista", "lista"],

@@ -4,6 +4,7 @@ import { buscar, normalizar } from "./matcher.js";
 
 const BASE = import.meta.env.BASE_URL;
 const DEMORA_MS = 500;
+const DURACION_SPLASH_MS = 2800;
 
 const chat = document.getElementById("chat");
 const chips = document.getElementById("chips");
@@ -11,16 +12,15 @@ const izq = document.getElementById("izq");
 const der = document.getElementById("der");
 const form = document.getElementById("f");
 const input = document.getElementById("q");
+const splash = document.getElementById("splash");
 
 const MSG_NO_ENTENDI =
   "No estoy seguro de haber entendido 🙂. Probá con una de las opciones de abajo, o preguntame por **Daniel**, su **trayectoria**, las **propuestas**, la **lista** o **cómo votar**.";
 
 /* ---------- contexto conversacional ---------- */
 
-// Conserva el último tema respondido.
 let ultimoTema = "inicio";
 
-// Reconoce preguntas que dependen de lo que se habló antes.
 function esSeguimiento(consulta) {
   const texto = normalizar(consulta);
 
@@ -45,7 +45,6 @@ function esSeguimiento(consulta) {
   return patrones.some((patron) => patron.test(texto));
 }
 
-// Reconoce órdenes de navegación escritas por el usuario.
 function detectarNavegacion(consulta) {
   const texto = normalizar(consulta);
 
@@ -78,23 +77,19 @@ function detectarNavegacion(consulta) {
   return null;
 }
 
-// Decide qué respuesta corresponde a la consulta.
 function resolverTema(consulta) {
-  // Primero se comprueba si el usuario quiere navegar.
   const navegacion = detectarNavegacion(consulta);
 
   if (navegacion) {
     return navegacion;
   }
 
-  // Después se busca una coincidencia normal.
   const tema = buscar(consulta);
 
   if (tema) {
     return tema;
   }
 
-  // Si es una pregunta de seguimiento, conserva el tema anterior.
   if (esSeguimiento(consulta) && ultimoTema !== "inicio") {
     return ultimoTema;
   }
@@ -116,7 +111,6 @@ const esc = (s) =>
     })[c],
   );
 
-// Escapa el HTML y después convierte negrita y cursiva.
 const fmt = (s) => {
   const lineas = esc(s)
     .replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")
@@ -207,7 +201,6 @@ function msgBot(tema) {
 
   const { img, t, chips: grupoChips } = respuesta;
 
-  // Actualiza el contexto conversacional.
   ultimoTema = tema;
 
   burbujaBot(t, img);
@@ -316,6 +309,22 @@ form.addEventListener("submit", (e) => {
   }
 });
 
-/* ---------- arranque ---------- */
+/* ---------- arranque y presentación ---------- */
 
-msgBot("inicio");
+function iniciarChat() {
+  msgBot("inicio");
+
+  if (!splash) return;
+
+  splash.classList.add("is-hidden");
+
+  setTimeout(() => {
+    splash.remove();
+  }, 700);
+}
+
+if (splash) {
+  setTimeout(iniciarChat, DURACION_SPLASH_MS);
+} else {
+  iniciarChat();
+}
