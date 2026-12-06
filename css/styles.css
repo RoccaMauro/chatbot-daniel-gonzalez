@@ -4,6 +4,10 @@
    Diseño moderno | Agrupación Independiente
 ========================================= */
 
+/* =========================================
+   1. VARIABLES
+========================================= */
+
 :root {
   --red: #c8102e;
   --red-dark: #a50d25;
@@ -26,7 +30,9 @@
   --max-width: 1080px;
 }
 
-/* RESET */
+/* =========================================
+   2. RESET Y BASE
+========================================= */
 
 * {
   box-sizing: border-box;
@@ -34,15 +40,14 @@
   padding: 0;
 }
 
-html,
-body {
+html {
   width: 100%;
   min-height: 100%;
-  font-family: "Inter", sans-serif;
-  color: var(--text);
+  background: var(--background);
 }
 
 body {
+  width: 100%;
   min-height: 100vh;
   min-height: 100dvh;
 
@@ -51,6 +56,9 @@ body {
   justify-content: center;
 
   padding: 28px;
+
+  font-family: "Inter", sans-serif;
+  color: var(--text);
 
   background:
     radial-gradient(
@@ -66,7 +74,9 @@ body {
     linear-gradient(135deg, #f4f5f8, #e9ebf0);
 }
 
-/* CONTENEDOR PRINCIPAL */
+/* =========================================
+   3. CONTENEDOR PRINCIPAL
+========================================= */
 
 .app {
   position: relative;
@@ -93,7 +103,9 @@ body {
   box-shadow: var(--shadow);
 }
 
-/* ENCABEZADO */
+/* =========================================
+   4. ENCABEZADO
+========================================= */
 
 .app-header {
   position: relative;
@@ -119,6 +131,8 @@ body {
     );
 
   border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+
+  flex-shrink: 0;
 }
 
 .app-header::before {
@@ -226,7 +240,9 @@ body {
   box-shadow: 0 0 0 4px rgba(84, 229, 161, 0.15);
 }
 
-/* CONVERSACIÓN */
+/* =========================================
+   5. CONVERSACIÓN
+========================================= */
 
 #chat {
   flex: 1;
@@ -268,7 +284,9 @@ body {
   background: transparent;
 }
 
-/* MENSAJES */
+/* =========================================
+   6. MENSAJES
+========================================= */
 
 .m {
   width: fit-content;
@@ -286,7 +304,7 @@ body {
   animation: aparecer 0.25s ease;
 }
 
-/* ASISTENTE */
+/* MENSAJES DEL ASISTENTE */
 
 .m.bot {
   align-self: flex-start;
@@ -303,7 +321,7 @@ body {
   box-shadow: 0 5px 18px rgba(20, 25, 35, 0.045);
 }
 
-/* USUARIO */
+/* MENSAJES DEL USUARIO */
 
 .m.me {
   align-self: flex-end;
@@ -362,7 +380,9 @@ body {
   color: var(--red);
 }
 
-/* IMÁGENES */
+/* =========================================
+   7. IMÁGENES
+========================================= */
 
 .imgs {
   width: 100%;
@@ -388,7 +408,9 @@ body {
   box-shadow: 0 5px 16px rgba(20, 25, 35, 0.06);
 }
 
-/* ESCRIBIENDO */
+/* =========================================
+   8. INDICADOR DE ESCRITURA
+========================================= */
 
 .typing {
   align-self: flex-start;
@@ -398,7 +420,7 @@ body {
   padding: 12px 17px;
 
   color: var(--text-secondary);
-  background: white;
+  background: #ffffff;
 
   border: 1px solid var(--border);
   border-radius: 5px 15px 15px 15px;
@@ -411,7 +433,9 @@ body {
   animation: aparecer 0.2s ease;
 }
 
-/* BARRA DE OPCIONES */
+/* =========================================
+   9. BARRA DE OPCIONES
+========================================= */
 
 .barra {
   min-height: 78px;
@@ -424,6 +448,8 @@ body {
 
   background: #ffffff;
   border-top: 1px solid var(--border);
+
+  flex-shrink: 0;
 }
 
 /* CHIPS */
@@ -471,7 +497,7 @@ body {
 }
 
 .chips button:hover {
-  color: white;
+  color: #ffffff;
   background: var(--red);
   border-color: var(--red);
 
@@ -510,7 +536,7 @@ body {
 }
 
 .flecha:hover:not(:disabled) {
-  color: white;
+  color: #ffffff;
   background: var(--red);
   transform: translateY(-1px);
 }
@@ -520,7 +546,9 @@ body {
   cursor: default;
 }
 
-/* CAMPO DE ESCRITURA */
+/* =========================================
+   10. CAMPO DE ESCRITURA
+========================================= */
 
 #f {
   min-height: 88px;
@@ -533,6 +561,8 @@ body {
 
   background: #ffffff;
   border-top: 1px solid var(--border);
+
+  flex-shrink: 0;
 }
 
 #q {
@@ -566,7 +596,7 @@ body {
   box-shadow: 0 0 0 4px rgba(200, 16, 46, 0.075);
 }
 
-/* ENVIAR */
+/* BOTÓN ENVIAR */
 
 #f button {
   width: 50px;
@@ -603,7 +633,9 @@ body {
   transform: scale(0.96);
 }
 
-/* ANIMACIONES */
+/* =========================================
+   11. ANIMACIONES
+========================================= */
 
 @keyframes aparecer {
   from {
@@ -617,7 +649,9 @@ body {
   }
 }
 
-/* ACCESIBILIDAD */
+/* =========================================
+   12. ACCESIBILIDAD
+========================================= */
 
 button:focus-visible,
 input:focus-visible {
@@ -625,7 +659,9 @@ input:focus-visible {
   outline-offset: 3px;
 }
 
-/* TABLETS */
+/* =========================================
+   13. TABLETS
+========================================= */
 
 @media (max-width: 768px) {
   body {
@@ -659,20 +695,42 @@ input:focus-visible {
   }
 }
 
-/* CELULARES */
+/* =========================================
+   14. CELULARES
+========================================= */
 
-@media (max-width: 480px) {
+@media (max-width: 560px) {
+  html {
+    min-height: 100%;
+    background: var(--background);
+  }
+
   body {
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
+
+    margin: 0;
     padding: 0;
-    background: #ffffff;
+
+    display: flex;
+    align-items: stretch;
+    justify-content: flex-start;
+
+    background: var(--background);
   }
 
   .app {
+    position: relative;
+
     width: 100%;
+    max-width: none;
+
     height: 100vh;
     height: 100dvh;
 
-    min-height: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
     max-height: none;
 
     border: none;
@@ -680,11 +738,17 @@ input:focus-visible {
     box-shadow: none;
   }
 
-  .app-header {
-    height: 79px;
-    min-height: 79px;
+  /* ENCABEZADO ADAPTADO A IPHONE */
 
-    padding: 10px 16px;
+  .app-header {
+    height: calc(79px + env(safe-area-inset-top, 0px));
+    min-height: calc(79px + env(safe-area-inset-top, 0px));
+
+    padding:
+      calc(10px + env(safe-area-inset-top, 0px))
+      16px
+      10px;
+
     gap: 12px;
   }
 
@@ -708,6 +772,8 @@ input:focus-visible {
     font-size: 9px;
   }
 
+  /* CONVERSACIÓN */
+
   #chat {
     padding: 19px 14px;
     gap: 16px;
@@ -727,6 +793,14 @@ input:focus-visible {
     padding: 11px 15px;
   }
 
+  /* IMÁGENES */
+
+  .imgs img {
+    max-height: 220px;
+  }
+
+  /* OPCIONES */
+
   .barra {
     min-height: 65px;
     padding: 9px 8px;
@@ -738,40 +812,57 @@ input:focus-visible {
   }
 
   .chips button {
-    padding: 9px 12px;
-    font-size: 11px;
+    min-height: 42px;
+    padding: 10px 15px;
+    font-size: 12px;
   }
 
   .flecha {
-    width: 29px;
-    height: 29px;
-    min-width: 29px;
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    font-size: 24px;
   }
+
+  /* ESCRITURA */
 
   #f {
     min-height: 72px;
-    padding: 10px 12px;
+
+    padding:
+      10px
+      12px
+      calc(10px + env(safe-area-inset-bottom, 0px));
+
     gap: 8px;
   }
 
   #q {
-    height: 45px;
+    height: 46px;
+    min-height: 46px;
+
     padding: 0 15px;
-    font-size: 12px;
+
+    font-size: 14px;
   }
 
   #f button {
-    width: 45px;
-    height: 45px;
-    min-width: 45px;
+    width: 48px;
+    height: 48px;
+    min-width: 48px;
+
+    font-size: 20px;
   }
 }
 
-/* CELULARES PEQUEÑOS */
+/* =========================================
+   15. CELULARES PEQUEÑOS
+========================================= */
 
 @media (max-width: 360px) {
   .app-header {
-    padding: 9px 12px;
+    padding-left: 12px;
+    padding-right: 12px;
     gap: 10px;
   }
 
@@ -806,144 +897,7 @@ input:focus-visible {
 }
 
 /* =========================================
-   AJUSTE VISUAL — IMÁGENES Y MÓVILES
-========================================= */
-
-.imgs img {
-  max-height: 260px;
-  object-fit: contain;
-}
-
-@media (max-width: 560px) {
-  body {
-    padding: 0;
-    background: #ffffff;
-  }
-
-  .app {
-    width: 100%;
-    height: 100vh;
-    height: 100dvh;
-    min-height: 0;
-    max-height: none;
-    border: none;
-    border-radius: 0;
-    box-shadow: none;
-  }
-
-  .app-header {
-    height: 79px;
-    min-height: 79px;
-    padding: 10px 16px;
-    gap: 12px;
-  }
-
-  .app-header .avatar {
-    width: 39px;
-    height: 46px;
-    min-width: 39px;
-    max-width: 39px;
-  }
-
-  .header-info h1 {
-    font-size: 21px;
-  }
-
-  .header-info p {
-    font-size: 9px;
-  }
-
-  #chat {
-    padding: 19px 14px;
-    gap: 16px;
-  }
-
-  .m {
-    max-width: 92%;
-    font-size: 13px;
-  }
-
-  .imgs img {
-    max-height: 220px;
-  }
-
-  .barra {
-    min-height: 65px;
-    padding: 9px 8px;
-    gap: 6px;
-  }
-
-  .chips {
-    gap: 7px;
-  }
-
-  .chips button {
-    padding: 9px 12px;
-    font-size: 11px;
-  }
-
-  .flecha {
-    width: 29px;
-    height: 29px;
-    min-width: 29px;
-  }
-
-  #f {
-    min-height: 72px;
-    padding: 10px 12px;
-    gap: 8px;
-  }
-
-  #q {
-    height: 45px;
-    padding: 0 15px;
-    font-size: 12px;
-  }
-
-  #f button {
-    width: 45px;
-    height: 45px;
-    min-width: 45px;
-  }
-}
-
-/* =========================================
-   MOBILE FIRST — CONTROLES TÁCTILES
-========================================= */
-
-@media (max-width: 560px) {
-  .chips button {
-    min-height: 42px;
-    padding: 10px 15px;
-    font-size: 12px;
-  }
-
-  .flecha {
-    width: 40px;
-    height: 40px;
-    min-width: 40px;
-    font-size: 24px;
-  }
-
-  #q {
-    min-height: 46px;
-    font-size: 14px;
-  }
-
-  #f button {
-    width: 48px;
-    height: 48px;
-    min-width: 48px;
-    font-size: 20px;
-  }
-
-  #f {
-    padding-bottom: calc(10px + env(safe-area-inset-bottom));
-  }
-}
-
-/* =========================================
-   PANTALLA DE PRESENTACIÓN — SPLASH SCREEN
+   16. SPLASH SCREEN
 ========================================= */
 
 .splash {
@@ -1136,7 +1090,7 @@ input:focus-visible {
   color: rgba(255, 255, 255, 0.65);
 }
 
-/* SALIDA DE LA PRESENTACIÓN */
+/* SALIDA */
 
 .splash.is-hidden {
   opacity: 0;
@@ -1144,7 +1098,9 @@ input:focus-visible {
   pointer-events: none;
 }
 
-/* ANIMACIONES DE LA PRESENTACIÓN */
+/* =========================================
+   17. ANIMACIONES DEL SPLASH
+========================================= */
 
 @keyframes splashEntrada {
   from {
@@ -1173,7 +1129,7 @@ input:focus-visible {
 }
 
 /* =========================================
-   ACCESIBILIDAD — MOVIMIENTO REDUCIDO
+   18. MOVIMIENTO REDUCIDO
 ========================================= */
 
 @media (prefers-reduced-motion: reduce) {

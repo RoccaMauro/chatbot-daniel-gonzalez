@@ -1,11 +1,25 @@
-
 <!doctype html>
 <html lang="es">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+
+    <!-- COLOR DEL NAVEGADOR -->
+    <meta name="theme-color" content="#c8102e" />
+
+    <!-- CONFIGURACIÓN PARA IPHONE -->
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta
+      name="apple-mobile-web-app-status-bar-style"
+      content="black-translucent"
+    />
 
     <title>Daniel González Presidente</title>
+
     <link rel="icon" type="image/png" href="/favicon.png" />
 
     <meta
@@ -13,16 +27,18 @@
       content="Conocé a Daniel González, candidato a presidente de Independiente por Agrupación Independiente. Domingo 13: votá con conciencia."
     />
 
+    <!-- VISTA PREVIA AL COMPARTIR -->
     <meta property="og:title" content="Daniel González Presidente" />
+
     <meta
       property="og:description"
       content="Conocé a Daniel González, candidato a presidente de Independiente por Agrupación Independiente. Domingo 13: votá con conciencia."
     />
+
     <meta property="og:type" content="website" />
     <meta property="og:image" content="/img/nacio_para_ganar.jpg" />
 
-    <meta name="theme-color" content="#c8102e" />
-
+    <!-- FUENTES -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 
@@ -31,6 +47,7 @@
       rel="stylesheet"
     />
 
+    <!-- ESTILOS -->
     <link rel="stylesheet" href="/css/styles.css" />
   </head>
 
@@ -75,6 +92,7 @@
 
       <!-- ENCABEZADO -->
       <header class="app-header">
+
         <img
           src="/img/escudo-independiente.png"
           alt="Escudo del Club Atlético Independiente"
@@ -89,6 +107,7 @@
             Asistente digital de Agrupación Independiente
           </p>
         </div>
+
       </header>
 
       <!-- CONVERSACIÓN -->
@@ -96,6 +115,7 @@
 
       <!-- OPCIONES -->
       <div class="barra">
+
         <button
           type="button"
           class="flecha"
@@ -115,12 +135,15 @@
         >
           ›
         </button>
+
       </div>
 
       <!-- ENTRADA DE MENSAJES -->
       <form id="f">
+
         <input
           id="q"
+          type="text"
           placeholder="Preguntá lo que quieras sobre Daniel…"
           autocomplete="off"
           aria-label="Escribí tu pregunta"
@@ -129,10 +152,13 @@
         <button type="submit" aria-label="Enviar">
           ➤
         </button>
+
       </form>
 
     </div>
 
+    <!-- JAVASCRIPT -->
     <script type="module" src="/js/app.js"></script>
+
   </body>
 </html>
