@@ -1,4 +1,3 @@
-
 import { T, CHIPS } from "./content.js";
 import { buscar, normalizar } from "./matcher.js";
 
@@ -13,6 +12,13 @@ const der = document.getElementById("der");
 const form = document.getElementById("f");
 const input = document.getElementById("q");
 const splash = document.getElementById("splash");
+const metaTheme = document.querySelector('meta[name="theme-color"]');
+
+// Mientras se ve el splash: fondo y barra del navegador oscuros
+if (splash) {
+  document.documentElement.classList.add("splash-activo");
+  metaTheme?.setAttribute("content", "#2a090f");
+}
 
 const MSG_NO_ENTENDI =
   "No estoy seguro de haber entendido 🙂. Probá con una de las opciones de abajo, o preguntame por **Daniel**, su **trayectoria**, las **propuestas**, la **lista** o **cómo votar**.";
@@ -313,6 +319,10 @@ form.addEventListener("submit", (e) => {
 
 function iniciarChat() {
   msgBot("inicio");
+
+  // Al pasar al chat: barra del navegador en rojo
+  document.documentElement.classList.remove("splash-activo");
+  metaTheme?.setAttribute("content", "#b30e2a");
 
   if (!splash) return;
 

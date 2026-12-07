@@ -708,7 +708,8 @@ input:focus-visible {
       #920a21 0%,
       #b30e2a 42%,
       #d3193b 100%
-    );
+    )
+      #b30e2a;
   }
 
   body {
@@ -728,7 +729,8 @@ input:focus-visible {
       #920a21 0%,
       #b30e2a 42%,
       #d3193b 100%
-    );
+    )
+      #b30e2a;
   }
 
   .app {
@@ -916,9 +918,9 @@ input:focus-visible {
   inset: 0;
   z-index: 9999;
 
-  width: 100%;
-  height: 100vh;
-  height: 100dvh;
+  /* cubre toda la pantalla, incluso detrás de la barra de Safari */
+  min-height: 100vh;
+  min-height: 100lvh;
 
   display: flex;
   align-items: center;
@@ -943,7 +945,8 @@ input:focus-visible {
       #171719 0%,
       #2a090f 48%,
       #8e0c24 100%
-    );
+    )
+    #2a090f;
 
   opacity: 1;
   visibility: visible;
@@ -1157,4 +1160,13 @@ input:focus-visible {
   .splash-loader span {
     animation: none;
   }
+}
+
+/* =========================================
+   18. FONDO MIENTRAS DURA EL SPLASH
+========================================= */
+
+html.splash-activo,
+html.splash-activo body {
+  background: #2a090f;
 }
