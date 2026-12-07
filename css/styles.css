@@ -1,4 +1,3 @@
-
 /* =========================================
    DANIEL GONZÁLEZ — ASISTENTE DIGITAL
    Diseño moderno | Agrupación Independiente
@@ -701,8 +700,15 @@ input:focus-visible {
 
 @media (max-width: 560px) {
   html {
+    width: 100%;
     min-height: 100%;
-    background: var(--background);
+
+    background: linear-gradient(
+      115deg,
+      #920a21 0%,
+      #b30e2a 42%,
+      #d3193b 100%
+    );
   }
 
   body {
@@ -717,7 +723,12 @@ input:focus-visible {
     align-items: stretch;
     justify-content: flex-start;
 
-    background: var(--background);
+    background: linear-gradient(
+      115deg,
+      #920a21 0%,
+      #b30e2a 42%,
+      #d3193b 100%
+    );
   }
 
   .app {

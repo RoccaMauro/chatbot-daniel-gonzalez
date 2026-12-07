@@ -15,7 +15,7 @@ export const T = {
 
   daniel: {
     img: ["conoce_a_daniel.jpg"],
-    t: "👤 **Conocé a Daniel González**\n\nCandidato a presidente de Independiente por Agrupación Independiente.\nAbogado y Contador Público, con más de 20 años de gestión pública.\n\nSu propuesta: **transparencia y orden administrativo** para volver a ganar.\n\n_Volver a ser Independiente._",
+    t: "👤 **Conocé a Daniel González**\n\nCandidato a presidente de Independiente por Agrupación Independiente.\nAbogado y Contador Público, con más de 20 años de gestión pública.\n\nSu propuesta: **transparencia y orden administrativo** para volver a ganar.\n\n📸 **Instagram:** @danielprescai\n\n_Volver a ser Independiente._",
   },
 
   formacion: {
